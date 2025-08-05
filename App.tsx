@@ -1,21 +1,16 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import {StyleSheet, View } from 'react-native';
+import PriceDisplay from './src/priceComponent';
+import { BinancePriceProvider } from './src/context/socketContext';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
+    <BinancePriceProvider>
+      <View style={styles.container}>
+        <PriceDisplay />
+      </View>
+        
+    </BinancePriceProvider>
   );
 }
 
